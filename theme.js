@@ -1,11 +1,39 @@
-// Theme: runs in <head> so the page never flashes the wrong colors.
-(function () {
-    var root = document.documentElement;
-    var saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (e) {}
-    root.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
-    root.classList.add('js');
+// Theme: runs in <head> so every page opens in the theme the visitor picked.
+// The choice is saved in localStorage, with sessionStorage and window.name as
+// fallbacks for browsers or embeds where storage is blocked.
+var siteTheme = (function () {
+    var KEY = 'theme';
+
+    function read() {
+        try { var v = localStorage.getItem(KEY); if (v) return v; } catch (e) {}
+        try { var s = sessionStorage.getItem(KEY); if (s) return s; } catch (e) {}
+        var m = /(?:^|;)rh-theme=(light|dark)(?:;|$)/.exec(window.name || '');
+        return m ? m[1] : null;
+    }
+
+    function save(value) {
+        try { localStorage.setItem(KEY, value); } catch (e) {}
+        try { sessionStorage.setItem(KEY, value); } catch (e) {}
+        try {
+            var rest = (window.name || '').replace(/(?:^|;)rh-theme=(light|dark)/, '').replace(/^;/, '');
+            window.name = 'rh-theme=' + value + (rest ? ';' + rest : '');
+        } catch (e) {}
+    }
+
+    function apply(value) {
+        document.documentElement.setAttribute('data-site-theme', value === 'light' ? 'light' : 'dark');
+    }
+
+    apply(read() === 'light' ? 'light' : 'dark');
+    document.documentElement.classList.add('js');
+
+    return { apply: apply, save: save, read: read };
 })();
+
+// Re-apply when a page is restored from the back/forward cache
+window.addEventListener('pageshow', function () {
+    siteTheme.apply(siteTheme.read() === 'light' ? 'light' : 'dark');
+});
 
 document.addEventListener('DOMContentLoaded', function () {
     var root = document.documentElement;
@@ -14,17 +42,16 @@ document.addEventListener('DOMContentLoaded', function () {
     var toggle = document.getElementById('themeToggle');
     if (toggle) {
         toggle.addEventListener('click', function () {
-            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-            root.setAttribute('data-theme', next);
-            try { localStorage.setItem('theme', next); } catch (e) {}
+            var next = root.getAttribute('data-site-theme') === 'light' ? 'dark' : 'light';
+            siteTheme.apply(next);
+            siteTheme.save(next);
         });
     }
 
     // Highlight the current section in the header
     var path = window.location.pathname;
     document.querySelectorAll('.site-nav a').forEach(function (link) {
-        var href = link.getAttribute('href');
-        if (href === '/projects/' && path.indexOf('/projects') === 0) {
+        if (link.getAttribute('href') === '/projects/' && path.indexOf('/projects') === 0) {
             link.setAttribute('aria-current', 'page');
         }
     });
