@@ -8,77 +8,63 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
         <link rel="stylesheet" href="../index.css">
-        <script src="../theme.js" defer></script>
+        <script src="../theme.js"></script>
     </head>
 
     <body>
-        <div class="marble-fixed"></div>
+        <a class="skip-link" href="#main">Skip to content</a>
 
-        <div class="topbar">
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/ronanhwang" 
-                target="_blank" 
-                rel="noopener" 
-                aria-label="LinkedIn" 
-                class="theme-toggle">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
-                    width="24" height="24">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
-                    <rect x="2" y="9" width="4" height="12"/>
-                    <circle cx="4" cy="4" r="2"/>
-                </svg>
-            </a>
+        <header class="site-header">
+            <div class="site-header__inner">
+                <a class="brand" href="/">Ronan Hwang</a>
 
-            <!-- GitHub -->
-            <a href="https://github.com/ronan-hwang?tab=repositories" 
-                target="_blank" 
-                rel="noopener" 
-                aria-label="GitHub" 
-                class="theme-toggle">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
-                    width="24" height="24">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3
-                    m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61
-                    c3.14-.35 6.44-1.54 6.44-7
-                    A5.44 5.44 0 0 0 20 4.77
-                    5.07 5.07 0 0 0 19.91 1
-                    S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0
-                    C6.27.65 5.09 1 5.09 1
-                    A5.07 5.07 0 0 0 5 4.77
-                    a5.44 5.44 0 0 0-1.5 3.78
-                    c0 5.42 3.3 6.61 6.44 7
-                    a3.37 3.37 0 0 0-.94 2.61V22"/>
-                </svg>
-            </a>
-            
-            <!-- Email -->
-            <a href="mailto:ronan.hwang@gmail.com" 
-                aria-label="Email" 
-                class="theme-toggle">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
-                    width="24" height="24">
-                    <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                </svg>
-            </a>
+                <nav class="site-nav" aria-label="Main">
+                    <a href="/#work">Work</a>
+                    <a href="/#about">About</a>
+                    <a href="/projects/">Projects</a>
+                </nav>
 
-            <!-- Theme toggle -->
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
-                <svg class="icon-sun" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
-                    </svg>
-                    <svg class="icon-moon" viewBox="0 0 24 24">
-                    <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>
-                </svg>
-            </button>
-        </div>
+                <div class="site-actions">
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/ronanhwang" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="icon-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/ronan-hwang?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="icon-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:ronan.hwang@gmail.com" aria-label="Email" title="Email" class="icon-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="16" rx="2" ry="2"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </a>
+
+                    <!-- Theme toggle -->
+                    <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode" title="Light / dark">
+                        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
 
         <div class="back-row">
             <a href="../" class="back-link">
@@ -96,185 +82,162 @@
             </a>
         </div>
 
-        <main>
-            <section class="section" id="focus">
-                <div class="section-head">
-                    <h2>Projects</h2>
-                    <span class="line"></span>
-                </div>
-                
-                <!-- ============ Row 1 ============ -->
-                <div class="focus-grid">
-                    <article class="focus-card">
-                        <span class="kicker">September 30th, 2026</span>
-                        <h3>
-                            <a href="NBAWinPrediction/" class="back-link">
-                                NBA Win Prediction Model 2027
-                            </a>
-                        </h3>                  
-                        <p>Built an NBA win model identifying key box score factors and projecting 
-                            player statistics onto new rosters to estimate season outcomes...
-                        </p>
-                    </article>
-                    <article class="focus-card">
-                        <span class="kicker">May 7, 2026</span>
-                        <h3>
-                            <a href="GreenLineGLXEfficiencyAnalysis/" class="back-link">
-                                Green Line & GLX Efficiency Analysis
-                            </a>
-                        </h3>                  
-                        <p>Visual analytics of MBTA Green Line Extension headways, exploring 
-                            consistency, directionality, and stop‑level travel times through 
-                            interactive dashboards...
-                        </p>
-                    </article>
-                    <article class="focus-card">
-                        <span class="kicker">May 1, 2026</span>
-                        <h3>
-                            <a href="DIIIBaseballPitchProfilesandWhiffPrediction/" class="back-link">
-                                Division III Baseball: Pitch Profiles and Whiff Prediction
-                            </a>
-                        </h3>                  
-                        <p>Analyzed Division III baseball pitches, clustering types and predicting
-                            whiffs...
-                        </p>
-                    </article>
-                    <article class="focus-card">
-                        <span class="kicker">April 27, 2026</span>
-                        <h3>
-                            <a href="SkinCancerClassificationProject/" class="back-link">
-                                Skin Cancer Classification Project
-                            </a>
-                        </h3>                  
-                        <p>Built multimodal skin cancer detection models using Random Forest with 
-                            engineered features and CNNs, addressing data imbalances...
-                        </p>
-                    </article>
-                    <article class="focus-card">
-                        <span class="kicker">March 14, 2026</span>
-                        <h3>
-                            <a href="VisualAnalyticsforStudentPlacementOutcomes/" class="back-link">
-                                Visual Analytics for Student Placement Outcomes
-                            </a>
-                        </h3>                  
-                        <p>Visual analytics system exploring student placement outcomes, showing 
-                            how GPA...
-                        </p>
-                    </article>
-                    <article class="focus-card">
-                        <span class="kicker">March 8, 2026</span>
-                        <h3>
-                            <a href="TextLevelClassifier/" class="back-link">
-                                Text Level Classifier
-                            </a>
-                        </h3>                  
-                        <p>Build a machine learning classifier that differentiates literary 
-                            passages into lower vs. upper reading levels using Bag of Words and 
-                            exploratory approaches.
-                        </p>
-                    </article>
-                    <article class="focus-card">
-                        <span class="kicker">January 27, 2026</span>
-                        <h3>
-                            <a href="SalesAndProfitabilityDashboards/" class="back-link">
-                                Sales And Profitability Dashboards
-                            </a>
-                        </h3>                  
-                        <p>Developed 4 interactive Tableau dashboards to analyze sales, profit, 
-                            regional performance, seasonality, and shipping trends in the 
-                            Superstore dataset...
-                        </p>
-                    </article>
-                    <article class="focus-card">
-                        <span class="kicker">December 14, 2025</span>
-                        <h3>
-                            <a href="WaterboyStartupPitchProject/" class="back-link">
-                                Waterboy Startup Pitch Project
-                            </a>
-                        </h3>                  
-                        <p>
-                            Put together a hypothetical startup project, building executive 
-                            summaries and pro forma statements with market analysis and financials
-                            to pitch for funding.
-                        </p>
-                        
-                        </p>
-                    </article>
-                    <article class="focus-card">
-                        <span class="kicker">August 7, 2025</span>
-                        <h3>
-                            <a href="ActivityClassifierModel/" class="back-link">
-                                Ganance Activity Classifier Model
-                            </a>
-                        </h3>                  
-                        <p>I developed a machine learning model that leveraged smartwatch sensor 
-                          data to classify human movements and activities...</p>
+        <main id="main">
+            <div class="page-intro">
+                <h1 class="page-title">Projects</h1>
+                <p class="page-count">15 projects, newest first.</p>
+            </div>
+
+            <section class="section" id="projects" aria-label="All projects">
+                <div class="project-grid">
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Basketball Analytics</span>
+                            <span class="card-date">September 30th, 2026</span>
+                        </div>
+                        <h3><a href="NBAWinPrediction/">NBA Win Prediction Model 2027</a></h3>
+                        <p>Built an NBA win model identifying key box score factors and projecting player statistics onto new rosters to estimate season outcomes...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
                     </article>
 
-                    <article class="focus-card">
-                        <span class="kicker">March 12, 2025</span>
-                        <h3>
-                            <a href="DDCaseComp25/" class="back-link">
-                                2025 Diamond Dollars Case Competition
-                            </a>
-                        </h3>
-                        <p>Competed in a case competition, analyzing relief pitcher performance and creating new 
-                          stats beyond ERA or saves...</p>
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Data Science</span>
+                            <span class="card-date">May 7, 2026</span>
+                        </div>
+                        <h3><a href="GreenLineGLXEfficiencyAnalysis/">Green Line & GLX Efficiency Analysis</a></h3>
+                        <p>Visual analytics of MBTA Green Line Extension headways, exploring consistency, directionality, and stop‑level travel times through interactive dashboards...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
                     </article>
-                    
-                    <article class="focus-card">
-                        <span class="kicker">February 23, 2025</span>
-                        <h3>
-                            <a href="RedsHackathon25/" class="back-link">
-                                Cincinnati Reds Case Competition
-                            </a>
-                        </h3>
-                        <p>Developed roster‑agnostic model, predicting MLB player availability, estimating plate 
-                          appearances and batters faced...</p>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Baseball Analytics</span>
+                            <span class="card-date">May 1, 2026</span>
+                        </div>
+                        <h3><a href="DIIIBaseballPitchProfilesandWhiffPrediction/">Division III Baseball: Pitch Profiles and Whiff Prediction</a></h3>
+                        <p>Analyzed Division III baseball pitches, clustering types and predicting whiffs...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
                     </article>
-                    
-                    <article class="focus-card">
-                        <span class="kicker">October 10, 2024</span>
-                        <h3>
-                            <a href="EllyDeLaCruz/" class="back-link">
-                                Can De La Cruz Be Stopped From Stealing?
-                            </a>
-                        </h3>
-                        <p>Explored preventing Elly De La Cruz steals to second by analyzing timing variables such as 
-                          pitch, sprint speed... </p>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Data Science</span>
+                            <span class="card-date">April 27, 2026</span>
+                        </div>
+                        <h3><a href="SkinCancerClassificationProject/">Skin Cancer Classification Project</a></h3>
+                        <p>Built multimodal skin cancer detection models using Random Forest with engineered features and CNNs, addressing data imbalances...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
                     </article>
-                    
-                    <article class="focus-card">
-                        <span class="kicker">October 3, 2024</span>
-                        <h3>
-                            <a href="StolenBasePredictor/" class="back-link">
-                                Stolen Base Predictor
-                            </a>
-                        </h3>
-                        <p>Developed program using 2024 Statcast data to predict stolen bases, incorporating 
-                          runner jump, pitch velocity, and catcher performance...</p>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Data Science</span>
+                            <span class="card-date">March 14, 2026</span>
+                        </div>
+                        <h3><a href="VisualAnalyticsforStudentPlacementOutcomes/">Visual Analytics for Student Placement Outcomes</a></h3>
+                        <p>Visual analytics system exploring student placement outcomes, showing how GPA...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
                     </article>
-                    
-                    <article class="focus-card">
-                        <span class="kicker">June 1, 2023</span>
-                        <h3>
-                            <a href="ZagToursHKLax24/" class="back-link">
-                                Zag Tours "Hong Kong Lacrosse Open 2024"
-                            </a>
-                        </h3>
-                        <p>I developed a comprehensive 10‑day itinerary for Princeton’s Women’s 
-                        Lacrosse team to participate in the Hong Kong...</p>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Data Science</span>
+                            <span class="card-date">March 8, 2026</span>
+                        </div>
+                        <h3><a href="TextLevelClassifier/">Text Level Classifier</a></h3>
+                        <p>Build a machine learning classifier that differentiates literary passages into lower vs. upper reading levels using Bag of Words and exploratory approaches.</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
                     </article>
-                    
-                    <article class="focus-card">
-                        <span class="kicker">May 23, 2023</span>
-                        <h3>
-                            <a href="BackyardBaseballTrackman/" class="back-link">
-                                Backyard Baseball Trackman Project
-                            </a>
-                        </h3>
-                        <p>Conducted Trackman setup trials by testing mounts and distances, 
-                          documenting calibration workflow to support...</p>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Visual Analytics</span>
+                            <span class="card-date">January 27, 2026</span>
+                        </div>
+                        <h3><a href="SalesAndProfitabilityDashboards/">Sales And Profitability Dashboards</a></h3>
+                        <p>Developed 4 interactive Tableau dashboards to analyze sales, profit, regional performance, seasonality, and shipping trends in the Superstore dataset...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Finance and Entrepeneurship</span>
+                            <span class="card-date">December 14, 2025</span>
+                        </div>
+                        <h3><a href="WaterboyStartupPitchProject/">Waterboy Startup Pitch Project</a></h3>
+                        <p>Put together a hypothetical startup project, building executive summaries and pro forma statements with market analysis and financials to pitch for funding.</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Data Science</span>
+                            <span class="card-date">August 7, 2025</span>
+                        </div>
+                        <h3><a href="ActivityClassifierModel/">Ganance Activity Classifier Model</a></h3>
+                        <p>I developed a machine learning model that leveraged smartwatch sensor data to classify human movements and activities...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Baseball Analytics</span>
+                            <span class="card-date">March 12, 2025</span>
+                        </div>
+                        <h3><a href="DDCaseComp25/">2025 Diamond Dollars Case Competition</a></h3>
+                        <p>Competed in a case competition, analyzing relief pitcher performance and creating new stats beyond ERA or saves...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Baseball Analytics</span>
+                            <span class="card-date">February 23, 2025</span>
+                        </div>
+                        <h3><a href="RedsHackathon25/">Cincinnati Reds Case Competition</a></h3>
+                        <p>Developed roster‑agnostic model, predicting MLB player availability, estimating plate appearances and batters faced...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Baseball Analytics</span>
+                            <span class="card-date">October 10, 2024</span>
+                        </div>
+                        <h3><a href="EllyDeLaCruz/">Can De La Cruz Be Stopped From Stealing?</a></h3>
+                        <p>Explored preventing Elly De La Cruz steals to second by analyzing timing variables such as pitch, sprint speed...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Baseball Analytics</span>
+                            <span class="card-date">October 3, 2024</span>
+                        </div>
+                        <h3><a href="StolenBasePredictor/">Stolen Base Predictor</a></h3>
+                        <p>Developed program using 2024 Statcast data to predict stolen bases, incorporating runner jump, pitch velocity, and catcher performance...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Business Strategy and Sports Planning</span>
+                            <span class="card-date">June 1, 2023</span>
+                        </div>
+                        <h3><a href="ZagToursHKLax24/">Zag Tours "Hong Kong Lacrosse Open 2024"</a></h3>
+                        <p>I developed a comprehensive 10‑day itinerary for Princeton’s Women’s Lacrosse team to participate in the Hong Kong...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
+                    </article>
+
+                    <article class="card reveal">
+                        <div class="card-meta">
+                            <span class="kicker">Baseball Operations</span>
+                            <span class="card-date">May 23, 2023</span>
+                        </div>
+                        <h3><a href="BackyardBaseballTrackman/">Backyard Baseball Trackman Project</a></h3>
+                        <p>Conducted Trackman setup trials by testing mounts and distances, documenting calibration workflow to support...</p>
+                        <span class="card-cta" aria-hidden="true">View project <span class="arrow">→</span></span>
                     </article>
                 </div>
             </section>
@@ -282,12 +245,14 @@
         
         <!-- ============ FOOTER ============ -->
         <footer>
-            <div class="footer-links">
-                <a href="https://www.linkedin.com/in/ronanhwang" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://github.com/ronan-hwang?tab=repositories" target="_blank" rel="noopener">GitHub</a>
-                <a href="mailto:ronan.hwang@gmail.com">Email</a>
+            <div class="footer-inner">
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/ronanhwang" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/ronan-hwang?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+                    <a href="mailto:ronan.hwang@gmail.com">Email</a>
+                </div>
+                <p class="footer-copy">© <span id="year"></span> Ronan Hwang</p>
             </div>
-            <p class="footer-copy">© <span id="year"></span> Ronan Hwang</p>
         </footer>  
     </body>
 </html>
